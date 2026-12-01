@@ -14,7 +14,7 @@ function reboot_checker () {
     fedora | rhel | centos | clearos | rocky)
       if [[ -z $(which needs-restarting 2> /dev/null) ]]; then
         notice=" - %{$fg[cyan]%}To get restart notifications, install yum-utils/dnf-utils%{$reset_color%}"
-      elif ! needs-restarting -r > /dev/null ; then
+      elif ! needs-restarting -r > /dev/null 2>&1 ; then
         notice=" - %{$fg_bold[red]%}***REBOOT REQUESTED***%{$reset_color%}"
       fi
       ;;
